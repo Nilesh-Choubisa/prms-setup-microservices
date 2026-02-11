@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoice-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: invoice-service
+  template:
+    metadata:
+      labels:
+        app: invoice-service
+    spec:
+      containers:
+        - name: invoice-service
+          image: invoice-service
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3004
+          env:
+            - name: PORT
+              value: "3004"
+            - name: MYSQL_USER
+              value: "fuelsense_user"
+            - name: MYSQL_PASSWORD
+              value: "P%40%24fefdefefe%24word%40123%21"
+            - name: MYSQL_HOST
+              value: "flefewfetsenefefese-uat-db.cxso8a2oes25.ap-south-1.rds.amazonaws.com"
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DB
+              value: "fuelsense"
+            - name: JWT_SECRET
+              value: "dev-secret-change-me"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: invoice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: invoice-service
+  ports:
+    - port: 3004
+      targetPort: 3004
+

@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contract-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: contract-service
+  template:
+    metadata:
+      labels:
+        app: contract-service
+    spec:
+      containers:
+        - name: contract-service
+          image: contract-service
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3003
+          env:
+            - name: PORT
+              value: "3003"
+            - name: MYSQL_USER
+              value: "fuelsense_user"
+            - name: MYSQL_PASSWORD
+              value: "P%40%24fefdefefe%24word%40123%21"
+            - name: MYSQL_HOST
+              value: "flefewfetsenefefese-uat-db.cxso8a2oes25.ap-south-1.rds.amazonaws.com"
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DB
+              value: "fuelsense"
+            - name: JWT_SECRET
+              value: "dev-secret-change-me"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: contract-service
+spec:
+  type: ClusterIP
+  selector:
+    app: contract-service
+  ports:
+    - port: 3003
+      targetPort: 3003
+

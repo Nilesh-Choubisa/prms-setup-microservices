@@ -1,0 +1,66 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: rent-management-microservices
+build:
+  artifacts:
+    - image: auth-service
+      context: services/auth-service
+      sync:
+        manual:
+          - src: "src/**/*.ts"
+            dest: /usr/src/app/src
+    - image: tenant-service
+      context: services/tenant-service
+      sync:
+        manual:
+          - src: "src/**/*.ts"
+            dest: /usr/src/app/src
+    - image: contract-service
+      context: services/contract-service
+      sync:
+        manual:
+          - src: "src/**/*.ts"
+            dest: /usr/src/app/src
+    - image: invoice-service
+      context: services/invoice-service
+      sync:
+        manual:
+          - src: "src/**/*.ts"
+            dest: /usr/src/app/src
+    - image: payment-service
+      context: services/payment-service
+      sync:
+        manual:
+          - src: "src/**/*.ts"
+            dest: /usr/src/app/src
+deploy:
+  kubectl:
+    manifests:
+      - k8s/auth.yaml
+      - k8s/tenant.yaml
+      - k8s/contract.yaml
+      - k8s/invoice.yaml
+      - k8s/payment.yaml
+portForward:
+  - resourceType: service
+    resourceName: auth-service
+    port: 3001
+    localPort: 3001
+  - resourceType: service
+    resourceName: tenant-service
+    port: 3002
+    localPort: 3002
+  - resourceType: service
+    resourceName: contract-service
+    port: 3003
+    localPort: 3003
+  - resourceType: service
+    resourceName: invoice-service
+    port: 3004
+    localPort: 3004
+  - resourceType: service
+    resourceName: payment-service
+    port: 3005
+    localPort: 3005
+
